@@ -1,0 +1,19 @@
+{
+  "name": "MoneyTrack",
+  "short_name": "MoneyTrack",
+  "description": "Jouw geld. Jouw doelen. Jouw keuzes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071326",
+  "theme_color": "#071326",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
