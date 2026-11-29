@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071326">
+<meta name="description" content="MoneyTrack - jouw persoonlijke geldplanner en spaardoelen.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>MoneyTrack</title>
+<style>
+:root{--bg:#0d1513;--panel:#15211d;--panel2:#1b2b25;--line:#294037;--text:#edf7f0;--muted:#9bb2a5;--green:#73e0a0;--green2:#2eaa70;--orange:#f3bd71;--red:#f18a86;--shadow:0 16px 40px #0003}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1d3a2d 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.wrap{max-width:1120px;margin:auto;padding:24px 18px 56px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;flex:none}.brand h1{font-size:23px;letter-spacing:-.7px;margin:0}.brand p{margin:0;color:var(--muted);font-size:12px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px}
+h2{font-size:18px;margin:0 0 14px;letter-spacing:-.3px}.muted{color:var(--muted)}.small{font-size:12px}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-bottom:16px}
+.card{background:linear-gradient(145deg,#192922,#13201b);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.total{font-size:clamp(30px,5vw,44px);font-weight:750;letter-spacing:-1.6px;margin:4px 0 8px}.total span{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#ffffff08;border:1px solid #ffffff0d;border-radius:14px;padding:12px}.stat b{display:block;font-size:18px}.stat span{font-size:11px;color:var(--muted)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.btn{padding:10px 14px;border-radius:12px;background:var(--green);color:#092016;font-weight:700}.btn.secondary{background:#263b31;color:var(--text);border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.section{margin-bottom:14px}
+.goal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.goal{background:#ffffff06;border:1px solid var(--line);border-radius:16px;padding:15px}
+.goal-top{display:flex;align-items:center;gap:10px}.emoji{width:38px;height:38px;display:grid;place-items:center;background:#294438;border-radius:12px;font-size:20px}
+.goal-title{font-weight:700;flex:1}.goal-amount{font-weight:700;white-space:nowrap}.bar{height:8px;background:#30443a;border-radius:20px;overflow:hidden;margin:13px 0 7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:20px}
+.goal-foot{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}
+.goal-actions{display:flex;gap:7px;margin-top:12px}.goal-actions button{flex:1;padding:8px;border-radius:9px;background:#263b31;color:var(--text);font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.field{display:grid;gap:5px;margin-bottom:12px}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#0e1915;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;outline:none}input:focus,select:focus{border-color:var(--green)}
+form .btn{width:100%}.transactions{display:grid;gap:8px}.tx{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff10}.tx:last-child{border:0}.tx .emoji{width:34px;height:34px;font-size:17px}.tx-main{flex:1;min-width:0}.tx-main b{display:block;font-size:13px}.tx-main span{font-size:11px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+.modal-back{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-back.show{display:flex}.modal{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.modal h2{margin-bottom:16px}
+footer{text-align:center;color:#71877b;font-size:11px;margin-top:24px}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:10px 8px}.stat b{font-size:15px}.goal-list{grid-template-columns:1fr}.wrap{padding:17px 13px 40px}}
+
+.splash{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#102b50 0,#071326 42%,#050a12 100%);transition:opacity .55s ease,visibility .55s ease}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-inner{width:min(72vw,330px);text-align:center}
+.splash-mark{width:100%;overflow:visible}
+.splash-ring{fill:none;stroke:url(#splashRing);stroke-width:5;stroke-dasharray:1100;stroke-dashoffset:1100;animation:ringDraw 1.05s cubic-bezier(.2,.8,.2,1) .08s forwards}
+.splash-m{fill:#f4f7fc;opacity:0;transform-origin:center;animation:markIn .65s cubic-bezier(.16,1,.3,1) .28s forwards}
+.splash-swoosh{fill:none;stroke:url(#splashBlue);stroke-width:13;stroke-linecap:round;stroke-dasharray:620;stroke-dashoffset:620;animation:swooshDraw .75s cubic-bezier(.4,0,.2,1) .72s forwards}
+.splash-arrow{fill:#42a5ff;opacity:0;animation:arrowIn .25s ease 1.36s forwards}
+.splash-bar{fill:url(#splashBlue);transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:barRise .38s cubic-bezier(.2,.8,.2,1) forwards}
+.splash-bar.b1{animation-delay:1.05s}.splash-bar.b2{animation-delay:1.15s}.splash-bar.b3{animation-delay:1.25s}
+.splash-name{margin:13px 0 0;color:#f5f8ff;font-size:23px;font-weight:750;letter-spacing:2px;opacity:0;animation:nameIn .5s ease 1.28s forwards}
+.splash-name span{color:#379cff}
+@keyframes ringDraw{to{stroke-dashoffset:0}}
+@keyframes markIn{0%{opacity:0;transform:scale(.72)}100%{opacity:1;transform:scale(1)}}
+@keyframes swooshDraw{to{stroke-dashoffset:0}}
+@keyframes arrowIn{to{opacity:1}}
+@keyframes barRise{to{transform:scaleY(1)}}
+@keyframes nameIn{to{opacity:1;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){.splash *{animation:none!important}.splash-ring{stroke-dashoffset:0}.splash-swoosh{stroke-dashoffset:0}.splash-m,.splash-arrow,.splash-name{opacity:1}.splash-bar{transform:scaleY(1)}}
+
+</style>
+</head>
+<body>
+
+<div class="splash" id="splash" aria-label="MoneyTrack wordt geladen">
+ <div class="splash-inner">
+  <svg class="splash-mark" viewBox="0 0 300 300" role="img" aria-label="MoneyTrack">
+   <defs>
+    <linearGradient id="splashRing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f7ff"/><stop offset=".55" stop-color="#56b5ff"/><stop offset="1" stop-color="#1264ed"/></linearGradient>
+    <linearGradient id="splashBlue" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1459e8"/><stop offset=".55" stop-color="#25a5ff"/><stop offset="1" stop-color="#80dfff"/></linearGradient>
+   </defs>
+   <circle class="splash-ring" cx="150" cy="150" r="127"/>
+   <path class="splash-m" d="M75 205V91h27l48 54 48-54h27v114h-31v-67l-44 49-44-49v67z"/>
+   <path class="splash-swoosh" d="M76 205 C119 169 184 167 231 111"/>
+   <path class="splash-arrow" d="M218 108l27-9-8 28z"/>
+   <rect class="splash-bar b1" x="112" y="215" width="17" height="27" rx="2"/>
+   <rect class="splash-bar b2" x="140" y="204" width="17" height="38" rx="2"/>
+   <rect class="splash-bar b3" x="168" y="191" width="17" height="51" rx="2"/>
+  </svg>
+  <div class="splash-name">MONEY<span>TRACK</span></div>
+ </div>
+</div>
+
+<div class="wrap">
+<header>
+ <div class="brand">
+  <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="MoneyTrack logo">
+   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bf2b7"/><stop offset="1" stop-color="#31b978"/></linearGradient></defs>
+   <rect x="2" y="2" width="60" height="60" rx="19" fill="#1e3a2d" stroke="#47795d"/>
+   <path d="M15 42V22h8l9 12 9-12h8v20h-8V34l-9 11-9-11v8z" fill="url(#g)"/>
+   <path d="M43 14h8v8" fill="none" stroke="#b5f7c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div><h1>MoneyTrack</h1><p>Jouw geld. Jouw doelen. Jouw keuzes.</p></div>
+ </div>
+ <div class="pill">Persoonlijke geldplanner</div>
+</header>
+
+<section class="hero">
+ <div class="card">
+  <div class="muted small">Beschikbaar saldo</div>
+  <div class="total" id="balance">€ 0,00</div>
+  <div class="muted small">Inkomsten min uitgaven en gereserveerd spaargeld</div>
+  <div class="stats">
+   <div class="stat"><b id="income">€ 0</b><span>Inkomsten</span></div>
+   <div class="stat"><b id="spent">€ 0</b><span>Uitgegeven</span></div>
+   <div class="stat"><b id="saved">€ 0</b><span>Opzijgezet</span></div>
+  </div>
+  <div class="quick">
+   <button class="btn" onclick="openTx('income')">+ Inkomsten</button>
+   <button class="btn secondary" onclick="openTx('expense')">− Uitgave</button>
+   <button class="btn secondary" onclick="openTx('save')">↗ Geld opzijzetten</button>
+  </div>
+ </div>
+ <div class="card">
+  <div class="row"><h2>Jouw overzicht</h2><span class="small muted" id="goalCount">0 doelen</span></div>
+  <div class="total" id="goalTotal">€ 0,00</div>
+  <div class="muted small">Totaal gereserveerd voor je doelen</div>
+  <div class="bar" style="margin-top:22px"><i id="overallBar" style="width:0%"></i></div>
+  <div class="row small muted"><span>Voortgang van je spaardoelen</span><b id="overallPct">0%</b></div>
+ </div>
+</section>
+
+<div class="grid">
+ <main>
+  <section class="card section">
+   <div class="row"><h2>Mijn spaardoelen</h2><button class="btn secondary" onclick="openGoal()">+ Doel toevoegen</button></div>
+   <div class="goal-list" id="goals"></div>
+  </section>
+  <section class="card section">
+   <div class="row"><h2>Recente bewegingen</h2><span class="small muted">Laatste 8</span></div>
+   <div class="transactions" id="transactions"></div>
+  </section>
+ </main>
+ <aside>
+  <section class="card section">
+   <h2>Nieuwe beweging</h2>
+   <form id="quickForm">
+    <div class="field"><label>Type</label><select id="qType"><option value="income">Inkomsten</option><option value="expense">Uitgave</option><option value="save">Geld opzijzetten</option></select></div>
+    <div class="field"><label>Omschrijving</label><input id="qDesc" placeholder="Bijv. loon of rijles" required></div>
+    <div class="field"><label>Bedrag (€)</label><input id="qAmount" type="number" min="0.01" step="0.01" placeholder="0,00" required></div>
+    <div class="field" id="qGoalWrap"><label>Categorie / doel</label><select id="qGoal"></select></div>
+    <button class="btn" type="submit">Beweging opslaan</button>
+   </form>
+  </section>
+  <section class="card">
+   <h2>Handige tip</h2>
+   <p class="muted small">Geef elk spaardoel een doelbedrag. Wanneer je geld opzijzet, zie je meteen hoeveel dichter je bij je doel komt. Je kunt je bedragen altijd aanpassen.</p>
+   <button class="btn ghost" style="width:100%" onclick="exportData()">Gegevens exporteren</button>
+   <p class="muted small">Bewaar regelmatig een reservekopie van je gegevens.</p>
+  </section>
+ </aside>
+</div>
+<footer>MoneyTrack bewaart gegevens alleen in deze browser op dit toestel. Geen bankkoppeling of automatische betalingen.</footer>
+</div>
+
+<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()">
+ <div class="modal" id="modal"></div>
+</div>
+<script>
+const KEY='moneytrack_v1';
+const defaults=[
+ {id:'college',name:'Hogeschool',emoji:'🎓',target:2500,saved:0},
+ {id:'license',name:'Rijbewijs',emoji:'🚗',target:1800,saved:0},
+ {id:'scooter',name:'E-step kopen',emoji:'🛴',target:700,saved:0},
+ {id:'fun',name:'Plezier',emoji:'🎉',target:300,saved:0},
+ {id:'general',name:'Algemene spaarpot',emoji:'🏦',target:1000,saved:0}
+];
+let state=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.goals)&&Array.isArray(x.txs))return x}catch(e){}return {goals:defaults.map(x=>({...x})),txs:[]}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+const euro=n=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function totals(){let income=0,spent=0,saved=0;state.txs.forEach(t=>{if(t.type==='income')income+=t.amount;if(t.type==='expense')spent+=t.amount;if(t.type==='save')saved+=t.amount});return {income,spent,saved,balance:income-spent-saved}}
+function render(){
+ const t=totals(),target=state.goals.reduce((a,g)=>a+(+g.target||0),0),saved=state.goals.reduce((a,g)=>a+(+g.saved||0),0),pct=target?Math.min(100,saved/target*100):0;
+ document.getElementById('balance').textContent=euro(t.balance);document.getElementById('income').textContent=euro(t.income);document.getElementById('spent').textContent=euro(t.spent);document.getElementById('saved').textContent=euro(t.saved);
+ document.getElementById('goalTotal').textContent=euro(saved);document.getElementById('goalCount').textContent=state.goals.length+' doelen';document.getElementById('overallBar').style.width=pct+'%';document.getElementById('overallPct').textContent=Math.round(pct)+'%';
+ document.getElementById('goals').innerHTML=state.goals.map(g=>{let p=g.target?Math.min(100,g.saved/g.target*100):0;return `<article class="goal"><div class="goal-top"><div class="emoji">${esc(g.emoji)}</div><div class="goal-title">${esc(g.name)}</div><div class="goal-amount">${euro(g.saved)}</div></div><div class="bar"><i style="width:${p}%"></i></div><div class="goal-foot"><span>${Math.round(p)}% behaald</span><span>Doel: ${euro(g.target)}</span></div><div class="goal-actions"><button onclick="addToGoal('${g.id}')">+ Bijstorten</button><button onclick="editGoal('${g.id}')">Aanpassen</button></div></article>`}).join('')||'<div class="empty">Nog geen doelen. Voeg je eerste spaardoel toe.</div>';
+ const recent=[...state.txs].sort((a,b)=>b.date-a.date).slice(0,8);
+ document.getElementById('transactions').innerHTML=recent.map(x=>{let icon=x.type==='income'?'💶':x.type==='expense'?'🧾':'↗';let sign=x.type==='income'?'+':x.type==='expense'?'−':'↗';let cls=x.type==='income'?'positive':x.type==='expense'?'negative':'positive';return `<div class="tx"><div class="emoji">${icon}</div><div class="tx-main"><b>${esc(x.desc)}</b><span>${new Date(x.date).toLocaleDateString('nl-BE')} · ${esc(x.goalName|| (x.type==='income'?'Inkomsten':'Uitgave'))}</span></div><b class="${cls}">${sign} ${euro(x.amount)}</b></div>`}).join('')||'<div class="empty">Je bewegingen verschijnen hier.</div>';
+ document.getElementById('qGoal').innerHTML=state.goals.map(g=>`<option value="${g.id}">${esc(g.emoji+' '+g.name)}</option>`).join('');
+}
+function showModal(content){document.getElementById('modal').innerHTML=content;document.getElementById('modalBack').classList.add('show')}
+function closeModal(){document.getElementById('modalBack').classList.remove('show')}
+function openTx(type='income'){
+ const labels={income:'Inkomsten toevoegen',expense:'Uitgave toevoegen',save:'Geld opzijzetten'};
+ showModal(`<h2>${labels[type]}</h2><form id="txForm"><div class="field"><label>Omschrijving</label><input id="mDesc" required placeholder="Bijv. loon, lunch of rijles"></div><div class="field"><label>Bedrag (€)</label><input id="mAmount" type="number" min="0.01" step="0.01" required placeholder="0,00"></div>${type==='save'?`<div class="field"><label>Doel</label><select id="mGoal">${state.goals.map(g=>`<option value="${g.id}">${esc(g.emoji+' '+g.name)}</option>`).join('')}</select></div>`:''}<div class="quick"><button class="btn" type="submit">Opslaan</button><button type="button" class="btn ghost" onclick="closeModal()">Annuleren</button></div></form>`);
+ document.getElementById('txForm').onsubmit=e=>{e.preventDefault();const amount=+document.getElementById('mAmount').value;if(amount<=0)return;const desc=document.getElementById('mDesc').value.trim();let goal=null;if(type==='save'){goal=state.goals.find(g=>g.id===document.getElementById('mGoal').value);if(!goal)return;goal.saved+=amount}state.txs.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type,desc,amount,date:Date.now(),goalId:goal?.id,goalName:goal?.name});persist();closeModal()};
+}
+function openGoal(g=null){
+ showModal(`<h2>${g?'Doel aanpassen':'Nieuw spaardoel'}</h2><form id="goalForm"><div class="field"><label>Naam</label><input id="gName" required value="${g?esc(g.name):''}" placeholder="Bijv. fiets of cursus"></div><div class="field"><label>Emoji</label><input id="gEmoji" maxlength="4" value="${g?esc(g.emoji):'🎯'}"></div><div class="field"><label>Doelbedrag (€)</label><input id="gTarget" type="number" min="0" step="0.01" required value="${g?g.target:''}" placeholder="1000"></div><div class="quick"><button class="btn" type="submit">Opslaan</button><button type="button" class="btn ghost" onclick="closeModal()">Annuleren</button>${g?'<button type="button" class="btn ghost" onclick="deleteGoal(\\''+g.id+'\\')">Verwijderen</button>':''}</div></form>`);
+ document.getElementById('goalForm').onsubmit=e=>{e.preventDefault();const name=document.getElementById('gName').value.trim(),emoji=document.getElementById('gEmoji').value.trim()||'🎯',target=+document.getElementById('gTarget').value;if(!name||target<0)return;if(g){g.name=name;g.emoji=emoji;g.target=target}else state.goals.push({id:'g'+Date.now(),name,emoji,target,saved:0});persist();closeModal()};
+}
+function editGoal(id){openGoal(state.goals.find(g=>g.id===id))}
+function deleteGoal(id){if(!confirm('Dit spaardoel verwijderen? De bestaande bewegingen blijven in je geschiedenis.'))return;state.goals=state.goals.filter(g=>g.id!==id);persist();closeModal()}
+function addToGoal(id){const g=state.goals.find(x=>x.id===id);if(!g)return;showModal(`<h2>Bijstorten: ${esc(g.name)}</h2><form id="addForm"><div class="field"><label>Bedrag (€)</label><input id="addAmount" type="number" min="0.01" step="0.01" required placeholder="0,00"></div><div class="quick"><button class="btn" type="submit">Bijstorten</button><button type="button" class="btn ghost" onclick="closeModal()">Annuleren</button></div></form>`);document.getElementById('addForm').onsubmit=e=>{e.preventDefault();const a=+document.getElementById('addAmount').value;if(a<=0)return;g.saved+=a;state.txs.push({id:String(Date.now()),type:'save',desc:'Bijstorting: '+g.name,amount:a,date:Date.now(),goalId:g.id,goalName:g.name});persist();closeModal()}}
+document.getElementById('quickForm').onsubmit=e=>{e.preventDefault();const type=document.getElementById('qType').value,desc=document.getElementById('qDesc').value.trim(),amount=+document.getElementById('qAmount').value;if(!desc||amount<=0)return;let g=null;if(type==='save'){g=state.goals.find(x=>x.id===document.getElementById('qGoal').value);if(!g)return;g.saved+=amount}state.txs.push({id:String(Date.now()),type,desc,amount,date:Date.now(),goalId:g?.id,goalName:g?.name});e.target.reset();persist()};
+document.getElementById('qType').onchange=e=>{document.getElementById('qGoalWrap').style.display=e.target.value==='save'?'grid':'none'};document.getElementById('qGoalWrap').style.display='none';
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='moneytrack-reservekopie.json';a.click();URL.revokeObjectURL(a.href)}
+render();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+  });
+}
+window.addEventListener('load', () => {
+  const splash = document.getElementById('splash');
+  setTimeout(() => splash && splash.classList.add('hide'), 2050);
+  setTimeout(() => splash && splash.remove(), 2700);
+});
+</script>
+</body>
+</html>
